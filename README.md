@@ -1,6 +1,54 @@
 # Simple LlamaIndex RAG with Qdrant Cloud
 
-A minimal, standalone Retrieval-Augmented Generation (RAG) system using **LlamaIndex**, **Google Gemini**, and **Qdrant Cloud** as external vector storage.
+A minimal, standalone Retrieval-Augmented Generation (RAG) & integrating `FunctionAgent` system using **LlamaIndex**, **Google Gemini**, and **Qdrant Cloud** as external vector storage, with **Next.js**, **Streamlit**, and **CLI** interfaces.
+
+## Architecture & Data Flow
+
+```mermaid
+flowchart TD
+    subgraph UI["User Interfaces"]
+        NextJS["Next.js Web App (web/ :3000)"] -->|"/api/* proxy"| FastAPI["FastAPI Backend (app.py :8000)"]
+        Streamlit["Streamlit UI (streamlit_app.py :8501)"]
+        CLI["CLI (rag.py: status, ingest, query, chat, agent)"]
+    end
+
+    subgraph Core["Orchestration & Modes"]
+        Agent["Integrating Agent (agent.py: FunctionAgent + ChatMemoryBuffer)"]
+        DirectRAG["Direct RAG Engine (rag.py: query & chat)"]
+    end
+
+    FastAPI --> Agent
+    FastAPI --> DirectRAG
+    Streamlit --> Agent
+    Streamlit --> DirectRAG
+    CLI --> Agent
+    CLI --> DirectRAG
+
+    subgraph Tools["Agent Tools (Scoped to Local Files & Qdrant)"]
+        T1["search_knowledge_base"]
+        T2["list_documents / read_document"]
+        T3["ingest_documents"]
+        T4["get_storage_status"]
+    end
+
+    Agent --> Tools
+
+    subgraph Pipeline["Document Ingestion & External Storage"]
+        DataDir["Local Documents (data/: .pdf, .txt, .md, .docx)"] --> Reader["SimpleDirectoryReader + SentenceSplitter"]
+        Reader --> EmbedModel["Gemini Embeddings (gemini-embedding-2)"]
+        EmbedModel --> Qdrant[("Qdrant Cloud (QdrantVectorStore: rag_documents)")]
+    end
+
+    T2 --> DataDir
+    T3 --> Reader
+    T1 --> Qdrant
+    T4 --> Qdrant
+    DirectRAG --> Qdrant
+
+    GeminiLLM["Gemini LLM (gemini-3.5-flash-lite)"]
+    Agent <-->|"Tool selection & final answer"| GeminiLLM
+    DirectRAG <-->|"Context + query"| GeminiLLM
+```
 
 ## Files
 
@@ -14,7 +62,7 @@ A minimal, standalone Retrieval-Augmented Generation (RAG) system using **LlamaI
 - `data/` — Put your `.pdf`, `.txt`, `.md`, `.markdown`, or `.docx` documents here
 - `.env.example` — Environment configuration template
 - `requirements.txt` — Python dependencies
-- `test_rag.py` / `test_app.py` — Offline automated tests
+- `test_rag.py` / `test_agent.py` / `test_app.py` / `test_streamlit_app.py` — Offline automated tests
 
 ## Setup
 

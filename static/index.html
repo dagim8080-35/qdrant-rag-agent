@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qdrant Cloud RAG · LlamaIndex</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">Q</div>
+        <div>
+          <h1>Qdrant RAG</h1>
+          <p class="subtitle">LlamaIndex · Gemini</p>
+        </div>
+        <span id="connection-badge" class="badge badge-muted">Checking…</span>
+      </div>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>External Storage</h2>
+          <button id="refresh-status-btn" class="btn-ghost" type="button" title="Refresh status">Refresh</button>
+        </div>
+        <dl class="stats-grid">
+          <div>
+            <dt>Collection</dt>
+            <dd id="stat-collection">—</dd>
+          </div>
+          <div>
+            <dt>Vectors</dt>
+            <dd id="stat-vectors">—</dd>
+          </div>
+          <div>
+            <dt>Chat Model</dt>
+            <dd id="stat-llm">—</dd>
+          </div>
+          <div>
+            <dt>Embeddings</dt>
+            <dd id="stat-embed">—</dd>
+          </div>
+        </dl>
+        <p id="stat-target" class="target-url" title="Qdrant endpoint">—</p>
+      </section>
+
+      <section class="panel panel-files">
+        <div class="panel-header">
+          <h2>Documents (<span id="files-count">0</span>)</h2>
+        </div>
+
+        <label id="dropzone" class="dropzone" for="file-input">
+          <input id="file-input" type="file" multiple accept=".pdf,.txt,.md,.markdown,.docx" hidden />
+          <span class="dropzone-title">Drop files or click to upload</span>
+          <span class="dropzone-hint">.pdf, .txt, .md, .docx (max 10 MB)</span>
+        </label>
+
+        <ul id="file-list" class="file-list"></ul>
+
+        <div class="ingest-actions">
+          <button id="ingest-btn" class="btn-primary" type="button">Ingest</button>
+          <button id="rebuild-btn" class="btn-secondary" type="button" title="Delete collection and re-index all files">Rebuild</button>
+        </div>
+        <div id="sidebar-notice" class="notice" aria-live="polite"></div>
+      </section>
+    </aside>
+
+    <main class="chat-pane">
+      <header class="chat-header">
+        <div>
+          <h2>Knowledge Base Chat</h2>
+          <p class="subtitle">Answers grounded in chunks retrieved from Qdrant Cloud</p>
+        </div>
+        <button id="reset-chat-btn" class="btn-secondary" type="button">New Chat</button>
+      </header>
+
+      <div id="chat-messages" class="chat-messages">
+        <div id="empty-state" class="empty-state">
+          <h3>Ask anything about your indexed documents</h3>
+          <p>Upload files on the left, click <strong>Ingest</strong>, or try a prompt below:</p>
+          <div class="prompt-chips">
+            <button type="button" class="chip">How does external storage work?</button>
+            <button type="button" class="chip">What file types are supported?</button>
+            <button type="button" class="chip">Summarize the key points in the documents.</button>
+          </div>
+        </div>
+      </div>
+
+      <form id="chat-form" class="composer">
+        <textarea
+          id="chat-input"
+          rows="1"
+          placeholder="Ask a question… (Enter to send, Shift+Enter for newline)"
+          maxlength="4000"
+          required
+        ></textarea>
+        <button id="send-btn" class="btn-primary" type="submit">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

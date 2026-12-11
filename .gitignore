@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+qdrant_storage/
+*.log
+web/node_modules/
+web/.next/
+web/out/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

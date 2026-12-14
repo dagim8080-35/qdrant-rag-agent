@@ -29,9 +29,11 @@ from qdrant_client import QdrantClient
 
 SUPPORTED_EXTENSIONS: tuple[str, ...] = (".pdf", ".txt", ".md", ".markdown", ".docx")
 DEFAULT_SYSTEM_PROMPT = (
-    "You are a concise, accurate assistant. Answer questions using only the retrieved "
-    "context from the knowledge base. Cite filenames when relevant, and say clearly "
-    "if the documents do not contain enough information."
+    "You are the ASTU Study Companion assistant. Answer student questions strictly "
+    "from the retrieved course notes, cite the lecture filename and page in the format "
+    "[<file_name>, p. <page>] whenever information is present, and reply with "
+    "\"not in your notes\" followed by a helpful pointer to related course topics or "
+    "where to check next when the answer is missing from the retrieved context."
 )
 
 
@@ -93,6 +95,7 @@ class SourceSnippet:
     file_name: str
     score: float | None
     text: str
+    page_label: str | None = None
 
 
 @dataclass(frozen=True)
@@ -325,6 +328,11 @@ def extract_sources(response: object) -> tuple[SourceSnippet, ...]:
             ),
             score=node_with_score.score,
             text=node_with_score.node.get_content().strip(),
+            page_label=(
+                str(node_with_score.node.metadata["page_label"])
+                if node_with_score.node.metadata.get("page_label") is not None
+                else None
+            ),
         )
         for node_with_score in getattr(response, "source_nodes", [])
     )

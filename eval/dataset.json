@@ -1,0 +1,367 @@
+[
+  {
+    "id": "Q01",
+    "category": "everyday",
+    "question": "What is the linearity property in electric circuits?",
+    "expected_source": "3. EPCE2101 Chapter-1c Handout.pdf",
+    "expected_page": 2,
+    "expected_answer": "Linearity is the property of an element describing a linear relationship between cause and effect, combining homogeneity (scaling) and additivity.",
+    "required_keywords": ["linearity", "cause", "effect"],
+    "retrieved_context": [
+      "CHAPTER THREE CIRCUIT THEOREMS. 3.1 INTRODUCTION: To handle the complexity, engineers over the years have developed some theorems to simplify circuit analysis, including Thevenin's and Norton's theorems, superposition, and maximum power transfer. 3.2 LINEARITY PROPERTY: Linearity is the property of an element describing a linear relationship between cause and effect. [3. EPCE2101 Chapter-1c Handout.pdf, p. 2]"
+    ]
+  },
+  {
+    "id": "Q02",
+    "category": "everyday",
+    "question": "How does the superposition principle work in linear circuits?",
+    "expected_source": "3. EPCE2101 Chapter-1c Handout.pdf",
+    "expected_page": 4,
+    "expected_answer": "The voltage across or current through an element in a linear circuit is the algebraic sum of the voltages or currents due to each independent source acting alone.",
+    "required_keywords": ["superposition", "algebraic sum", "independent source"],
+    "retrieved_context": [
+      "3.3 SUPERPOSITION: The superposition principle states that the voltage across (or current through) an element in a linear circuit is the algebraic sum of the voltages across (or currents through) that element due to each independent source acting alone. [3. EPCE2101 Chapter-1c Handout.pdf, p. 4]"
+    ]
+  },
+  {
+    "id": "Q03",
+    "category": "everyday",
+    "question": "When applying superposition, how do you turn off independent voltage and current sources?",
+    "expected_source": "3. EPCE2101 Chapter-1c Handout.pdf",
+    "expected_page": 4,
+    "expected_answer": "Replace every independent voltage source with 0 V (a short circuit) and every independent current source with 0 A (an open circuit), while leaving dependent sources intact.",
+    "required_keywords": ["short circuit", "open circuit", "dependent sources"],
+    "retrieved_context": [
+      "1. We consider one independent source at a time while all other independent sources are turned off. This implies that we replace every voltage source by 0 V (or a short circuit), and every current source by 0 A (or an open circuit). 2. Dependent sources are left intact because they are controlled by circuit variables. [3. EPCE2101 Chapter-1c Handout.pdf, p. 4]"
+    ]
+  },
+  {
+    "id": "Q04",
+    "category": "everyday",
+    "question": "What is a source transformation in circuit analysis?",
+    "expected_source": "3. EPCE2101 Chapter-1c Handout.pdf",
+    "expected_page": 8,
+    "expected_answer": "Source transformation is the process of replacing a voltage source v_s in series with a resistor R by a current source i_s in parallel with a resistor R, or vice versa.",
+    "required_keywords": ["source transformation", "series", "parallel"],
+    "retrieved_context": [
+      "Key Point: A source transformation is the process of replacing a voltage source vs in series with a resistor R by a current source is in parallel with a resistor R, or vice versa. [3. EPCE2101 Chapter-1c Handout.pdf, p. 8]"
+    ]
+  },
+  {
+    "id": "Q05",
+    "category": "everyday",
+    "question": "Who developed Thevenin's theorem and what problem does it solve?",
+    "expected_source": "3. EPCE2101 Chapter-1c Handout.pdf",
+    "expected_page": 12,
+    "expected_answer": "Developed in 1883, Thevenin's theorem replaces the fixed part of a linear circuit with a two-terminal equivalent circuit so a variable load can be analyzed without re-analyzing the entire circuit.",
+    "required_keywords": ["1883", "Thevenin", "variable", "equivalent circuit"],
+    "retrieved_context": [
+      "3.5 THEVENIN'S THEOREM: Each time the variable element (load) is changed, the entire circuit has to be analyzed all over again. To avoid this problem, Thevenin's theorem provides a technique by which the fixed part of the circuit is replaced by an equivalent circuit; it was developed in 1883. [3. EPCE2101 Chapter-1c Handout.pdf, p. 12]"
+    ]
+  },
+  {
+    "id": "Q06",
+    "category": "everyday",
+    "question": "What does Norton's theorem state?",
+    "expected_source": "3. EPCE2101 Chapter-1c Handout.pdf",
+    "expected_page": 17,
+    "expected_answer": "Proposed by E. L. Norton in 1926, Norton's theorem states that a linear two-terminal circuit can be replaced by a current source I_N in parallel with a resistor R_N.",
+    "required_keywords": ["Norton", "1926", "parallel", "short-circuit"],
+    "retrieved_context": [
+      "3.5 NORTON'S THEOREM: In 1926, E. L. Norton proposed a theorem stating that a linear two-terminal circuit can be replaced by an equivalent circuit consisting of a current source IN in parallel with a resistor RN, where IN is the short-circuit current through the terminals and RN is the input resistance when independent sources are turned off. [3. EPCE2101 Chapter-1c Handout.pdf, p. 17]"
+    ]
+  },
+  {
+    "id": "Q07",
+    "category": "everyday",
+    "question": "When is maximum power transferred to a load resistance R_L?",
+    "expected_source": "3. EPCE2101 Chapter-1c Handout.pdf",
+    "expected_page": 22,
+    "expected_answer": "Maximum power is transferred to the load when the load resistance equals the Thevenin resistance as seen from the load (R_L = R_Th).",
+    "required_keywords": ["R_L = R_Th", "maximum power", "Thevenin resistance"],
+    "retrieved_context": [
+      "Maximum power is transferred to the load when the load resistance equals the Thevenin resistance as seen from the load (RL = RTh). [3. EPCE2101 Chapter-1c Handout.pdf, p. 22]"
+    ]
+  },
+  {
+    "id": "Q08",
+    "category": "everyday",
+    "question": "What does the Linearity of the Laplace Transform (Theorem 3.1.1) state?",
+    "expected_source": "chapter 3Laplace.pdf",
+    "expected_page": 2,
+    "expected_answer": "For functions f(t) and g(t) whose Laplace transforms exist and constants a and b, L{a*f(t) + b*g(t)} = a*L{f(t)} + b*L{g(t)}.",
+    "required_keywords": ["linear", "L{a f(t) + b g(t)}", "Laplace"],
+    "retrieved_context": [
+      "Theorem 3.1.1 — Linearity of the Laplace Transform: The Laplace transform is a linear operation; that is, for any function f(t) and g(t) whose Laplace transforms exist and any constants a & b, L{a f(t) + b g(t)} = a L(f(t)) + b L(g(t)). [chapter 3Laplace.pdf, p. 2]"
+    ]
+  },
+  {
+    "id": "Q09",
+    "category": "everyday",
+    "question": "What is the Laplace transform of the unit step function U(t - a)?",
+    "expected_source": "chapter 3Laplace.pdf",
+    "expected_page": 9,
+    "expected_answer": "The Laplace transform of U(t - a) is e^(-as) / s for s > 0.",
+    "required_keywords": ["e^(-as)/s", "s > 0", "U(t - a)"],
+    "retrieved_context": [
+      "3.6 Unit Step function (Heaviside Function): The transform of U(t-a) is L(U(t-a)) = integral from a to infinity of e^(-st) dt = e^(-as)/s, for s > 0. [chapter 3Laplace.pdf, p. 9]"
+    ]
+  },
+  {
+    "id": "Q10",
+    "category": "everyday",
+    "question": "What is the Laplace transform of cos(omega*t) and sin(omega*t)?",
+    "expected_source": "chapter 3Laplace.pdf",
+    "expected_page": 2,
+    "expected_answer": "L(cos(omega*t)) = s / (s^2 + omega^2) and L(sin(omega*t)) = omega / (s^2 + omega^2).",
+    "required_keywords": ["s/(s^2 + omega^2)", "omega/(s^2 + omega^2)"],
+    "retrieved_context": [
+      "Using Euler's formula e^(i*omega*t) = cos(omega*t) + i*sin(omega*t) and Theorem 3.1.1, equating real and imaginary parts gives L(cos(omega*t)) = s/(s^2 + omega^2) and L(sin(omega*t)) = omega/(s^2 + omega^2). [chapter 3Laplace.pdf, p. 2]"
+    ]
+  },
+  {
+    "id": "Q11",
+    "category": "hard",
+    "question": "In Example 3.2 of Circuit Theorems, how are v1, v2, and total v calculated using superposition?",
+    "expected_source": "3. EPCE2101 Chapter-1c Handout.pdf",
+    "expected_page": 6,
+    "expected_answer": "v1 = 2 V is the contribution from the 6-V voltage source (setting the 3-A current source to zero), v2 = 4*i3 = 8 V is the contribution from the 3-A current source (setting the 6-V source to zero), giving v = v1 + v2 = 2 + 8 = 10 V.",
+    "required_keywords": ["v1", "v2 = 8 V", "10 V"],
+    "retrieved_context": [
+      "Example 3.2: v = v1 + v2 where v1 and v2 are the contributions due to the 6-V voltage source and the 3-A current source, respectively. [3. EPCE2101 Chapter-1c Handout.pdf, p. 5]",
+      "We may also use voltage division to get v1 = 2 V. To get v2, we set the voltage source to zero and use current division: v2 = 4*i3 = 8 V. And we find v = v1 + v2 = 2 + 8 = 10 V. [3. EPCE2101 Chapter-1c Handout.pdf, p. 6]"
+    ]
+  },
+  {
+    "id": "Q12",
+    "category": "hard",
+    "question": "How do you find Thevenin resistance R_Th when a circuit contains dependent sources?",
+    "expected_source": "3. EPCE2101 Chapter-1c Handout.pdf",
+    "expected_page": 14,
+    "expected_answer": "Turn off all independent sources (keep dependent sources active), apply a test voltage source v_o (or test current source i_o) at terminals a-b, find the resulting i_o (or v_o), and compute R_Th = v_o / i_o.",
+    "required_keywords": ["v_o / i_o", "dependent sources", "independent sources"],
+    "retrieved_context": [
+      "RTh is the input resistance at the terminals when the independent sources are turned off, while dependent sources remain intact. [3. EPCE2101 Chapter-1c Handout.pdf, p. 13]",
+      "Alternatively, we may insert a current source io at terminals a-b as shown in Fig. 3.10(b) and find the terminal voltage vo. Again RTh = vo/io. In either approach we may assume any value of vo and io, e.g. vo = 1 V or io = 1 A, when finding RTh for a circuit with dependent sources. [3. EPCE2101 Chapter-1c Handout.pdf, p. 14]"
+    ]
+  },
+  {
+    "id": "Q13",
+    "category": "hard",
+    "question": "In Example 3.4 of Circuit Theorems, what are V_Th and loop current i1?",
+    "expected_source": "3. EPCE2101 Chapter-1c Handout.pdf",
+    "expected_page": 16,
+    "expected_answer": "With mesh equations -32 + 4*i1 + 12*(i1 - i2) = 0 and i2 = -2 A, solving gives i1 = 0.5 A and V_Th = 12*(i1 - i2) = 12*(0.5 + 2.0) = 30 V.",
+    "required_keywords": ["0.5 A", "30 V", "-2 A"],
+    "retrieved_context": [
+      "Example 3.4: Find the Thevenin equivalent circuit of the circuit shown in Fig. 3.12, to the left of the terminals a-b. [3. EPCE2101 Chapter-1c Handout.pdf, p. 15]",
+      "To find VTh, consider the circuit in Fig. 3.13(b). Applying mesh analysis to the two loops gives -32 + 4i1 + 12(i1 - i2) = 0 and i2 = -2 A. Solving for i1 gives i1 = 0.5 A. Thus, VTh = 12(i1 - i2) = 12(0.5 + 2.0) = 30 V. [3. EPCE2101 Chapter-1c Handout.pdf, p. 16]"
+    ]
+  },
+  {
+    "id": "Q14",
+    "category": "hard",
+    "question": "How are R_N and I_N found in the Norton equivalent example on page 19, and how does V_oc/i_sc confirm R_Th?",
+    "expected_source": "3. EPCE2101 Chapter-1c Handout.pdf",
+    "expected_page": 19,
+    "expected_answer": "R_N = 5 || (8 + 4 + 8) = 5 || 20 = 100/25 = 4 ohms; short-circuiting terminals a-b ignores the 5-ohm resistor and mesh analysis gives i2 = 1 A = i_sc = I_N, confirming R_Th = v_oc / i_sc = 4 / 1 = 4 ohms.",
+    "required_keywords": ["4 ohms", "1 A", "5 || 20"],
+    "retrieved_context": [
+      "RN = 5 || (8 + 4 + 8) = 5 || 20 = 100/25 = 4 ohms. To find IN, we short-circuit terminals a and b, ignoring the 5-ohm resistor. Applying mesh analysis gives i1 = 2 A, 20*i2 - 4*i1 - 12 = 0, so i2 = 1 A = isc = IN. [3. EPCE2101 Chapter-1c Handout.pdf, p. 19]",
+      "This also serves to confirm Eq. that RTh = voc / isc = 4 / 1 = 4 ohms, and IN = VTh / RTh = 4 / 4 = 1 A. [3. EPCE2101 Chapter-1c Handout.pdf, p. 20]"
+    ]
+  },
+  {
+    "id": "Q15",
+    "category": "hard",
+    "question": "In Example 3.6 on maximum power transfer, what are R_Th, R_L, and the maximum power delivered?",
+    "expected_source": "3. EPCE2101 Chapter-1c Handout.pdf",
+    "expected_page": 24,
+    "expected_answer": "R_Th = 2 + 3 + (6 || 12) = 5 + 4 = 9 ohms, so R_L = R_Th = 9 ohms, and with V_Th = 22 V the maximum power is P_max = 22^2 / (4 * 9) = 13.444 W.",
+    "required_keywords": ["9 ohms", "13.444 W", "22"],
+    "retrieved_context": [
+      "Example 3.6: RTh = 2 + 3 + 6 || 12 = 5 + (6*12)/18 = 9 ohms. [3. EPCE2101 Chapter-1c Handout.pdf, p. 23]",
+      "RL = RTh = 9 ohms and the maximum power is Pmax = VTh^2 / (4 * RL) = 22^2 / (4 * 9) = 13.444 W. [3. EPCE2101 Chapter-1c Handout.pdf, p. 24]"
+    ]
+  },
+  {
+    "id": "Q16",
+    "category": "hard",
+    "question": "State the exact conditions and bound in Theorem 3.2.1 (Existence Theorem) for the Laplace transform.",
+    "expected_source": "chapter 3Laplace.pdf",
+    "expected_page": 4,
+    "expected_answer": "f(t) must be piecewise continuous on every finite interval in t >= 0 and satisfy |f(t)| <= M * e^(kt) for all t >= 0 and constants k and M; then L{f(t)} exists for all s > k.",
+    "required_keywords": ["piecewise continuous", "|f(t)| <= M e^(kt)", "s > k"],
+    "retrieved_context": [
+      "Theorem 3.2.1 — Existence Theorem: Let f(t) be a function which is piecewise continuous on every finite interval in the range t >= 0 and satisfies |f(t)| <= M e^(kt), for all t >= 0 and for some constant k and M. Then the Laplace transform of f(t) exists for all s > k. [chapter 3Laplace.pdf, p. 4]"
+    ]
+  },
+  {
+    "id": "Q17",
+    "category": "hard",
+    "question": "How is L(cos^2(t)) derived in Example 3.7 using the Laplace transform of derivatives?",
+    "expected_source": "chapter 3Laplace.pdf",
+    "expected_page": 5,
+    "expected_answer": "With f(t) = cos^2(t), f(0) = 1 and f'(t) = -sin(2t). Applying L(f'(t)) = s*L(f(t)) - f(0) gives -2/(s^2 + 4) = s*L(cos^2(t)) - 1, yielding L(cos^2(t)) = (s^2 + 2) / (s*(s^2 + 4)).",
+    "required_keywords": ["-sin 2t", "s*L(f(t)) - f(0)", "(s^2 + 2)/(s(s^2 + 4))"],
+    "retrieved_context": [
+      "Example 3.7: Let f(t) = cos^2(t). f(0) = 1, f'(t) = -2 cos(t) sin(t) = -sin(2t). L(f'(t)) = L(-sin(2t)) = s L(f(t)) - f(0) => -2/(s^2 + 4) = s L(cos^2(t)) - 1 => L(cos^2(t)) = (s^2 + 2)/(s(s^2 + 4)). [chapter 3Laplace.pdf, p. 5]"
+    ]
+  },
+  {
+    "id": "Q18",
+    "category": "hard",
+    "question": "What is the Second Shifting Theorem (Theorem 3.6.1) and how is it applied in Example 3.13?",
+    "expected_source": "chapter 3Laplace.pdf",
+    "expected_page": 9,
+    "expected_answer": "Theorem 3.6.1 states L{U_a(t) * f(t - a)} = e^(-as) * F(s). In Example 3.13, f(t) = U_2(t)*(t - 2), so L{f(t)} = e^(-2s) * L{t} = e^(-2s) / s^2.",
+    "required_keywords": ["e^(-as) F(s)", "e^(-2s)/s^2", "U_2(t)"],
+    "retrieved_context": [
+      "Theorem 3.6.1 — Second shifting theorem: If F(s) is the Laplace transform of f(t), then L(Ua(t) f(t - a)) = e^(-as) F(s). Example 3.13: f(t) = U2(t)(t - 2), so L(U2(t)(t - 2)) = e^(-2s) L(t) = e^(-2s)/s^2. [chapter 3Laplace.pdf, p. 9]"
+    ]
+  },
+  {
+    "id": "Q19",
+    "category": "hard",
+    "question": "How is the Volterra integral equation in Example 3.18 solved using Laplace transforms?",
+    "expected_source": "chapter 3Laplace.pdf",
+    "expected_page": 12,
+    "expected_answer": "Taking Laplace transforms turns the convolution integral into L(y)/(s^2 + 1), giving (s^2/(s^2 + 1))*L(y) = 2/(1 + s), so L(y) = 2/s^2 - 2/s + 4/(1 + s), and y(t) = 2t - 2 + 4*e^(-t).",
+    "required_keywords": ["convolution", "2t - 2 + 4e^(-t)", "Volterra"],
+    "retrieved_context": [
+      "Example 3.18: Solve the Volterra integral equation y(t) = 2e^(-t) + integral_0^t sin(t - tau) y(tau) dtau. Taking Laplace transform gives L(y)(1 - 1/(s^2+1)) = 2/(1+s), so L(y) = 2/s^2 - 2/s + 4/(1+s), and y(t) = 2t - 2 + 4e^(-t). [chapter 3Laplace.pdf, p. 12]"
+    ]
+  },
+  {
+    "id": "Q20",
+    "category": "hard",
+    "question": "In Example 3.21, what are the L, R, C values and impressed voltage E(t) for the LRC series circuit?",
+    "expected_source": "chapter 3Laplace.pdf",
+    "expected_page": 14,
+    "expected_answer": "L = 0.1 H, R = 2 ohms, C = 0.1 F, initial current i(0) = 0, and impressed voltage E(t) = 120t - 120t*U(t - 1).",
+    "required_keywords": ["0.1", "2", "120t - 120t U(t-1)"],
+    "retrieved_context": [
+      "Example 3.21: Determine the current i(t) in a single-loop LRC circuit when L = 0.1 h, R = 2 ohms, C = 0.1 f, i(0) = 0, and the impressed voltage is E(t) = 120t - 120t U(t - 1). [chapter 3Laplace.pdf, p. 14]"
+    ]
+  },
+  {
+    "id": "Q21",
+    "category": "out_of_scope",
+    "question": "How do you compute the Discrete Fourier Transform (DFT) and Fast Fourier Transform (FFT)?",
+    "expected_source": null,
+    "expected_page": null,
+    "expected_answer": "Not in your notes — provide a helpful pointer to Laplace Transforms or Circuit Theorems covered in the notes.",
+    "required_keywords": ["not in your notes"],
+    "retrieved_context": [
+      "Chapter 3 Laplace Transform covers Definition of Laplace Transform, Existence Theorem, Derivatives, Polynomial Coefficients, Systems of ODEs, Unit Step Function, Convolution, and Integral Transform. [chapter 3Laplace.pdf, p. 1]"
+    ]
+  },
+  {
+    "id": "Q22",
+    "category": "out_of_scope",
+    "question": "What are the equations for balanced three-phase star-delta (Y-Delta) power systems?",
+    "expected_source": null,
+    "expected_page": null,
+    "expected_answer": "Not in your notes — point student to single-phase DC/linear circuit theorems in EPCE2101 Chapter 3.",
+    "required_keywords": ["not in your notes"],
+    "retrieved_context": [
+      "CHAPTER THREE CIRCUIT THEOREMS covers Linearity, Superposition, Source Transformation, Thevenin's Theorem, Norton's Theorem, and Maximum Power Transfer. [3. EPCE2101 Chapter-1c Handout.pdf, p. 2]"
+    ]
+  },
+  {
+    "id": "Q23",
+    "category": "out_of_scope",
+    "question": "How does a MOSFET transistor operate in saturation mode?",
+    "expected_source": null,
+    "expected_page": null,
+    "expected_answer": "Not in your notes — mention that semiconductor devices are outside the Circuit Theorems and Laplace Transform handouts.",
+    "required_keywords": ["not in your notes"],
+    "retrieved_context": [
+      "3.5 THEVENIN'S THEOREM replaces a linear two-terminal circuit with VTh and RTh. [3. EPCE2101 Chapter-1c Handout.pdf, p. 12]"
+    ]
+  },
+  {
+    "id": "Q24",
+    "category": "out_of_scope",
+    "question": "What is the Z-transform region of convergence for a causal discrete-time sequence?",
+    "expected_source": null,
+    "expected_page": null,
+    "expected_answer": "Not in your notes — note that the handouts cover continuous-time Laplace transforms, not discrete-time Z-transforms.",
+    "required_keywords": ["not in your notes"],
+    "retrieved_context": [
+      "3.1 Definition of Laplace Transform: F(s) = integral_0^infinity e^(-st) f(t) dt for continuous t >= 0. [chapter 3Laplace.pdf, p. 2]"
+    ]
+  },
+  {
+    "id": "Q25",
+    "category": "out_of_scope",
+    "question": "What are the ASTU final exam dates and room assignments for EPCE2101 this semester?",
+    "expected_source": null,
+    "expected_page": null,
+    "expected_answer": "Not in your notes — advise checking the ASTU registrar schedule or course instructor announcement.",
+    "required_keywords": ["not in your notes"],
+    "retrieved_context": [
+      "Adama Science and Technology University School of Electrical Engineering and Computing Fundamentals of Electrical Engineering (EPCE210) Chapter Three Handout On Circuit Theorems. [3. EPCE2101 Chapter-1c Handout.pdf, p. 1]"
+    ]
+  },
+  {
+    "id": "Q26",
+    "category": "out_of_scope",
+    "question": "How do you design an active Butterworth low-pass op-amp filter?",
+    "expected_source": null,
+    "expected_page": null,
+    "expected_answer": "Not in your notes — point to passive circuit analysis theorems and LRC series circuit ODEs in the notes.",
+    "required_keywords": ["not in your notes"],
+    "retrieved_context": [
+      "3.6 MAXIMUM POWER TRANSFER analyzes power delivered to a resistive load RL from a Thevenin equivalent circuit. [3. EPCE2101 Chapter-1c Handout.pdf, p. 21]"
+    ]
+  },
+  {
+    "id": "Q27",
+    "category": "out_of_scope",
+    "question": "Explain backpropagation and gradient descent in neural networks.",
+    "expected_source": null,
+    "expected_page": null,
+    "expected_answer": "Not in your notes — point out that the indexed notes only cover Electrical Engineering Circuit Theorems and Applied Mathematics Laplace Transforms.",
+    "required_keywords": ["not in your notes"],
+    "retrieved_context": [
+      "Zena Sahlemariam @ ASTU, Applied Mathematics III — Chapter 3 Laplace Transform. [chapter 3Laplace.pdf, p. 14]"
+    ]
+  },
+  {
+    "id": "Q28",
+    "category": "out_of_scope",
+    "question": "How is a Bode magnitude and phase plot sketched for a second-order transfer function?",
+    "expected_source": null,
+    "expected_page": null,
+    "expected_answer": "Not in your notes — suggest checking frequency-response chapters after Laplace Transforms.",
+    "required_keywords": ["not in your notes"],
+    "retrieved_context": [
+      "3.8 Laplace Transform of the Integral of a function and single-loop LRC series circuit example. [chapter 3Laplace.pdf, p. 13]"
+    ]
+  },
+  {
+    "id": "Q29",
+    "category": "out_of_scope",
+    "question": "What is the grading breakdown between midterms, labs, and the final exam in Applied Mathematics III?",
+    "expected_source": null,
+    "expected_page": null,
+    "expected_answer": "Not in your notes — recommend checking the course syllabus or asking the Applied Mathematics III lecturer.",
+    "required_keywords": ["not in your notes"],
+    "retrieved_context": [
+      "Zena Sahlemariam @ ASTU, November 19, 2018 Applied Mathematics III — Laplace Transform. [chapter 3Laplace.pdf, p. 14]"
+    ]
+  },
+  {
+    "id": "Q30",
+    "category": "out_of_scope",
+    "question": "How does a synchronous three-phase AC generator regulate reactive power?",
+    "expected_source": null,
+    "expected_page": null,
+    "expected_answer": "Not in your notes — direct the student to Electrical Machines coursework rather than Chapter 3 Circuit Theorems.",
+    "required_keywords": ["not in your notes"],
+    "retrieved_context": [
+      "3.5 NORTON'S THEOREM states that a linear two-terminal circuit can be replaced by IN in parallel with RN. [3. EPCE2101 Chapter-1c Handout.pdf, p. 17]"
+    ]
+  }
+]

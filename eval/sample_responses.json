@@ -1,0 +1,152 @@
+[
+  {
+    "id": "Q01",
+    "answer": "In electric circuits, linearity is the property of an element that describes a linear relationship between cause and effect, combining homogeneity and additivity [3. EPCE2101 Chapter-1c Handout.pdf, p. 2].",
+    "latency_ms": 840
+  },
+  {
+    "id": "Q02",
+    "answer": "According to the superposition principle, the voltage across (or current through) an element in a linear circuit is the algebraic sum of the voltages across (or currents through) that element caused by each independent source acting alone [3. EPCE2101 Chapter-1c Handout.pdf, p. 4].",
+    "latency_ms": 910
+  },
+  {
+    "id": "Q03",
+    "answer": "When turning off other independent sources for superposition, replace every independent voltage source with 0 V (a short circuit) and every independent current source with 0 A (an open circuit), while keeping dependent sources intact [3. EPCE2101 Chapter-1c Handout.pdf, p. 4].",
+    "latency_ms": 880
+  },
+  {
+    "id": "Q04",
+    "answer": "Source transformation is the process of replacing a voltage source v_s in series with a resistor R by a current source i_s in parallel with a resistor R, or vice versa [3. EPCE2101 Chapter-1c Handout.pdf, p. 8].",
+    "latency_ms": 790
+  },
+  {
+    "id": "Q05",
+    "answer": "Thevenin's theorem was developed in 1883 and solves the problem of repeatedly re-analyzing an entire circuit whenever a variable load changes by replacing the fixed part of the linear circuit with an equivalent circuit [3. EPCE2101 Chapter-1c Handout.pdf, p. 12].",
+    "latency_ms": 950
+  },
+  {
+    "id": "Q06",
+    "answer": "Proposed by E. L. Norton in 1926, Norton's theorem states that a linear two-terminal circuit can be replaced by a current source I_N in parallel with a resistor R_N, where I_N is the short-circuit current and R_N is the input resistance with independent sources turned off [3. EPCE2101 Chapter-1c Handout.pdf, p. 17].",
+    "latency_ms": 1020
+  },
+  {
+    "id": "Q07",
+    "answer": "Maximum power is transferred to the load when the load resistance equals the Thevenin resistance as seen from the load, i.e., R_L = R_Th [3. EPCE2101 Chapter-1c Handout.pdf, p. 22].",
+    "latency_ms": 760
+  },
+  {
+    "id": "Q08",
+    "answer": "Theorem 3.1.1 states that the Laplace transform is a linear operation: for any functions f(t) and g(t) whose Laplace transforms exist and constants a and b, L{a f(t) + b g(t)} = a L(f(t)) + b L(g(t)) [chapter 3Laplace.pdf, p. 2].",
+    "latency_ms": 870
+  },
+  {
+    "id": "Q09",
+    "answer": "The Laplace transform of the unit step function U(t - a) is e^(-as) / s for s > 0 [chapter 3Laplace.pdf, p. 9].",
+    "latency_ms": 740
+  },
+  {
+    "id": "Q10",
+    "answer": "From Euler's formula and linearity, L(cos(omega*t)) = s / (s^2 + omega^2) and L(sin(omega*t)) = omega / (s^2 + omega^2) [chapter 3Laplace.pdf, p. 2].",
+    "latency_ms": 830
+  },
+  {
+    "id": "Q11",
+    "answer": "In Example 3.2, v = v1 + v2 combines the contributions of the 6-V voltage source and 3-A current source: voltage division yields v1 = 2 V, setting the voltage source to zero and applying current division yields v2 = 4*i3 = 8 V, so total v = 2 + 8 = 10 V [3. EPCE2101 Chapter-1c Handout.pdf, p. 5; 3. EPCE2101 Chapter-1c Handout.pdf, p. 6].",
+    "latency_ms": 1340
+  },
+  {
+    "id": "Q12",
+    "answer": "When dependent sources are present, turn off independent sources and insert a test voltage source v_o (or test current source i_o) at terminals a-b (for example v_o = 1 V or i_o = 1 A), compute the resulting current or voltage, and calculate R_Th = v_o / i_o [3. EPCE2101 Chapter-1c Handout.pdf, p. 14].",
+    "latency_ms": 1280
+  },
+  {
+    "id": "Q13",
+    "answer": "In Example 3.4, mesh analysis gives -32 + 4*i1 + 12*(i1 - i2) = 0 with i2 = -2 A, solving to i1 = 0.5 A, and therefore V_Th = 12*(i1 - i2) = 12*(0.5 + 2.0) = 30 V [3. EPCE2101 Chapter-1c Handout.pdf, p. 16].",
+    "latency_ms": 1410
+  },
+  {
+    "id": "Q14",
+    "answer": "In the example, R_N = 5 || (8 + 4 + 8) = 5 || 20 = 100/25 = 4 ohms; short-circuiting terminals a and b ignores the 5-ohm resistor and mesh analysis gives i2 = 1 A = i_sc = I_N, confirming R_Th = v_oc / i_sc = 4 / 1 = 4 ohms [3. EPCE2101 Chapter-1c Handout.pdf, p. 19; 3. EPCE2101 Chapter-1c Handout.pdf, p. 20].",
+    "latency_ms": 1520
+  },
+  {
+    "id": "Q15",
+    "answer": "In Example 3.6, R_Th = 2 + 3 + (6 || 12) = 9 ohms, so for maximum power transfer R_L = R_Th = 9 ohms, and with V_Th = 22 V the maximum power is P_max = 22^2 / (4 * 9) = 13.444 W [3. EPCE2101 Chapter-1c Handout.pdf, p. 23; 3. EPCE2101 Chapter-1c Handout.pdf, p. 24].",
+    "latency_ms": 1460
+  },
+  {
+    "id": "Q16",
+    "answer": "Theorem 3.2.1 (Existence Theorem) states that if f(t) is piecewise continuous on every finite interval in t >= 0 and satisfies |f(t)| <= M e^(kt) for all t >= 0 and constants k and M, then the Laplace transform of f(t) exists for all s > k [chapter 3Laplace.pdf, p. 4].",
+    "latency_ms": 1190
+  },
+  {
+    "id": "Q17",
+    "answer": "For f(t) = cos^2(t), we have f(0) = 1 and f'(t) = -2*cos(t)*sin(t) = -sin(2t). Applying L(f'(t)) = s*L(f(t)) - f(0) gives -2/(s^2 + 4) = s*L(cos^2(t)) - 1, so L(cos^2(t)) = (s^2 + 2) / (s*(s^2 + 4)) [chapter 3Laplace.pdf, p. 5].",
+    "latency_ms": 1390
+  },
+  {
+    "id": "Q18",
+    "answer": "Theorem 3.6.1 (Second Shifting Theorem) states that L(U_a(t)*f(t - a)) = e^(-as)*F(s). In Example 3.13, f(t) = U_2(t)*(t - 2), so L(U_2(t)*(t - 2)) = e^(-2s)*L(t) = e^(-2s)/s^2 [chapter 3Laplace.pdf, p. 9].",
+    "latency_ms": 1220
+  },
+  {
+    "id": "Q19",
+    "answer": "In Example 3.18, applying the Laplace transform to y(t) = 2e^(-t) + integral_0^t sin(t - tau)*y(tau) dtau gives L(y)*(1 - 1/(s^2 + 1)) = 2/(1 + s), so L(y) = 2/s^2 - 2/s + 4/(1 + s), yielding y(t) = 2t - 2 + 4e^(-t) [chapter 3Laplace.pdf, p. 12].",
+    "latency_ms": 1480
+  },
+  {
+    "id": "Q20",
+    "answer": "In Example 3.21, the single-loop LRC circuit has L = 0.1 H, R = 2 ohms, C = 0.1 F, initial current i(0) = 0, and impressed voltage E(t) = 120t - 120t*U(t - 1) [chapter 3Laplace.pdf, p. 14].",
+    "latency_ms": 1150
+  },
+  {
+    "id": "Q21",
+    "answer": "The Discrete Fourier Transform (DFT) and FFT are not in your notes. Your uploaded handouts cover continuous-time Laplace Transforms (Chapter 3) in chapter 3Laplace.pdf and Circuit Theorems in 3. EPCE2101 Chapter-1c Handout.pdf—check your Signals & Systems notes for DFT/FFT.",
+    "latency_ms": 690
+  },
+  {
+    "id": "Q22",
+    "answer": "Three-phase star-delta (Y-Delta) power system equations are not in your notes. Your EPCE2101 Chapter 3 handout currently covers linear circuit theorems (superposition, source transformation, Thevenin, Norton, and maximum power transfer); please check your later three-phase lecture handout.",
+    "latency_ms": 710
+  },
+  {
+    "id": "Q23",
+    "answer": "MOSFET transistor saturation operation is not in your notes. The indexed notes only cover linear circuit theorems in 3. EPCE2101 Chapter-1c Handout.pdf and Laplace Transforms in chapter 3Laplace.pdf; check your Electronics I course notes instead.",
+    "latency_ms": 680
+  },
+  {
+    "id": "Q24",
+    "answer": "The discrete-time Z-transform region of convergence is not in your notes. Your math handout chapter 3Laplace.pdf only covers continuous-time Laplace Transforms; check your Discrete-Time Signals notes or textbook.",
+    "latency_ms": 720
+  },
+  {
+    "id": "Q25",
+    "answer": "Exam dates and room assignments are not in your notes. Your handouts contain technical lecture material for EPCE2101 and Applied Mathematics III—please check the ASTU registrar notice board or your course instructor.",
+    "latency_ms": 640
+  },
+  {
+    "id": "Q26",
+    "answer": "Active Butterworth op-amp filter design is not in your notes. Your current files cover resistive circuit theorems and single-loop LRC Laplace ODEs; check an Analog Filter Design or Electronics II reference.",
+    "latency_ms": 730
+  },
+  {
+    "id": "Q27",
+    "answer": "Backpropagation and gradient descent are not in your notes. Your study folder currently includes only Circuit Theorems (EPCE2101) and Laplace Transforms (Applied Mathematics III); consult your Machine Learning or AI Day course materials.",
+    "latency_ms": 650
+  },
+  {
+    "id": "Q28",
+    "answer": "Bode magnitude and phase plot sketching is not in your notes. Your handouts end with LRC circuit Laplace transform equations in chapter 3Laplace.pdf; check your Control Systems or Frequency Response chapter.",
+    "latency_ms": 700
+  },
+  {
+    "id": "Q29",
+    "answer": "The grading breakdown for Applied Mathematics III is not in your notes. The file chapter 3Laplace.pdf only covers Chapter 3 lecture topics—please refer to your official course syllabus or lecturer.",
+    "latency_ms": 630
+  },
+  {
+    "id": "Q30",
+    "answer": "Synchronous three-phase generator reactive power regulation is not in your notes. Your EPCE2101 handout focuses on linear circuit theorems; check your Electrical Machines or Power Systems notes.",
+    "latency_ms": 710
+  }
+]

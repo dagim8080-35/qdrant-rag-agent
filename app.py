@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import os
 import re
 import uuid
@@ -175,7 +176,7 @@ def create_app(
     async def api_status() -> dict[str, Any]:
         active_cfg: rag.RagConfig = app.state.config
         try:
-            summary = rag.get_status(active_cfg, client=get_client())
+            summary = await asyncio.to_thread(rag.get_status, active_cfg, client=get_client())
         except Exception as exc:
             raise HTTPException(status_code=502, detail=f"Qdrant error: {exc}") from exc
         files = _list_data_files(active_cfg.data_dir)
@@ -249,7 +250,8 @@ def create_app(
     async def api_ingest(payload: IngestRequest) -> dict[str, Any]:
         active_cfg: rag.RagConfig = app.state.config
         try:
-            summary = rag.ingest(
+            summary = await asyncio.to_thread(
+                rag.ingest,
                 active_cfg,
                 rebuild=payload.rebuild,
                 client=get_client(),
@@ -322,7 +324,8 @@ def create_app(
         if session_id not in sessions:
             _evict_if_full(sessions)
             try:
-                sessions[session_id] = rag.create_chat_engine(
+                sessions[session_id] = await asyncio.to_thread(
+                    rag.create_chat_engine,
                     active_cfg,
                     client=get_client(),
                     llm=app.state.llm,
@@ -334,7 +337,7 @@ def create_app(
                 raise HTTPException(status_code=500, detail=f"Chat init failed: {exc}") from exc
 
         try:
-            response = sessions[session_id].chat(question)
+            response = await asyncio.to_thread(sessions[session_id].chat, question)
         except Exception as exc:
             raise HTTPException(status_code=500, detail=f"Query failed: {exc}") from exc
 

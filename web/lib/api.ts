@@ -64,11 +64,13 @@ export function ingestDocuments(rebuild: boolean): Promise<{
 export function sendChatMessage(
   message: string,
   mode: AssistantMode,
-  sessionId: string | null
+  sessionId: string | null,
+  signal?: AbortSignal
 ): Promise<ChatResponse> {
   return requestJson<ChatResponse>("/api/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
+    signal,
     body: JSON.stringify({
       message,
       mode,

@@ -12,3 +12,6 @@ web/out/
 *.tsbuildinfo
 .DS_Store
 Thumbs.db
+conftest.py
+test_*.py
+eval/test_*.py

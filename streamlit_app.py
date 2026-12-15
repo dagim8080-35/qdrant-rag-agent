@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
@@ -89,6 +90,34 @@ def format_bytes(size_bytes: int) -> str:
     if size_bytes < 1024 * 1024:
         return f"{size_bytes / 1024:.1f} KB"
     return f"{size_bytes / (1024 * 1024):.1f} MB"
+
+
+_CODE_SPLIT_RE = re.compile(r"(```[\s\S]*?```|`[^`\n]+`)")
+_DISPLAY_LATEX_RE = re.compile(r"\\\[([\s\S]*?)\\\]")
+_INLINE_LATEX_RE = re.compile(r"\\\(([\s\S]*?)\\\)")
+_SINGLE_DOLLAR_RE = re.compile(r"(?<!\\)(?<!\$)\$(?!\$)([^\n$]+?)(?<!\\)\$(?!\$)")
+
+
+def normalize_latex_delimiters(text: str) -> str:
+    """Normalize LaTeX math delimiters outside code spans so Streamlit renders math without raw $."""
+    segments = _CODE_SPLIT_RE.split(text)
+    out: list[str] = []
+    for idx, segment in enumerate(segments):
+        if idx % 2 == 1:
+            out.append(segment)
+            continue
+        cleaned = _DISPLAY_LATEX_RE.sub(
+            lambda m: f"\n$$\n{m.group(1).strip()}\n$$\n", segment
+        )
+        cleaned = _INLINE_LATEX_RE.sub(lambda m: f"${m.group(1).strip()}$", cleaned)
+        cleaned = _SINGLE_DOLLAR_RE.sub(
+            lambda m: m.group(0)
+            if not m.group(1).strip() or re.fullmatch(r"\d[\d,.\s]*", m.group(1).strip())
+            else f"${m.group(1).strip()}$",
+            cleaned,
+        )
+        out.append(cleaned)
+    return "".join(out)
 
 
 def run_chat_turn(
@@ -333,7 +362,7 @@ def main() -> None:
 
     for msg in st.session_state.messages:
         with st.chat_message(msg["role"]):
-            st.markdown(msg["content"])
+            st.markdown(normalize_latex_delimiters(msg["content"]))
             if msg["role"] == "assistant":
                 _render_tool_calls(msg.get("tool_calls", []))
                 _render_sources(msg.get("sources", []))
@@ -366,7 +395,7 @@ def main() -> None:
                             if mode == MODE_AGENT
                             else run_chat_turn(config, prompt, client=client)
                         )
-                        st.markdown(reply["content"])
+                        st.markdown(normalize_latex_delimiters(reply["content"]))
                         _render_tool_calls(reply.get("tool_calls", []))
                         _render_sources(reply["sources"])
                         st.session_state.messages.append(reply)

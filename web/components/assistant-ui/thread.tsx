@@ -29,38 +29,64 @@ import {
   ChevronRightIcon,
   CopyIcon,
   DownloadIcon,
+  FolderOpenIcon,
+  Loader2Icon,
   MoreHorizontalIcon,
   PencilIcon,
+  PlusIcon,
   RefreshCwIcon,
   SearchIcon,
+  SparklesIcon,
   SquareIcon,
+  UploadCloudIcon,
 } from "lucide-react";
+import * as React from "react";
 import type { FC } from "react";
 
 const STARTER_SUGGESTIONS = [
   {
-    title: "Summarize my lecture notes",
-    label: "Overview of indexed course documents",
-    prompt: "Summarize the main topics covered in my indexed documents with file citations.",
+    title: "Summarize my notes",
+    label: "Get a clear overview of your uploaded files",
+    prompt: "Summarize the main topics covered in my uploaded documents with citations.",
   },
   {
-    title: "Check Qdrant & stored files",
-    label: "List documents and collection status",
-    prompt: "Check the Qdrant collection status and list all files currently in data.",
+    title: "List my documents",
+    label: "See which study files are ready",
+    prompt: "List all uploaded documents currently available to study.",
   },
   {
-    title: "How does external storage work?",
-    label: "Explain vector indexing & retrieval",
-    prompt: "Explain how external vector storage works based on the stored notes.",
+    title: "Explain key concepts",
+    label: "Break down definitions step by step",
+    prompt: "Explain the core concepts from my notes with clear examples.",
   },
   {
-    title: "Test strict grounding",
-    label: "Verify citations & out-of-scope handling",
-    prompt: "What are the key takeaways from the notes, and which exact files support them?",
+    title: "Find exact citations",
+    label: "Check source files and page numbers",
+    prompt: "What are the key takeaways from my notes, and which files and pages support them?",
   },
 ];
 
-export const Thread: FC<{ mode?: AssistantMode }> = ({ mode = "agent" }) => {
+export interface ThreadProps {
+  mode?: AssistantMode;
+  onModeChange?: (mode: AssistantMode) => void;
+  filesCount?: number;
+  uploading?: boolean;
+  ingesting?: boolean;
+  actionBanner?: { type: "ok" | "error"; text: string } | null;
+  onUploadAndIngest?: (files: FileList | File[]) => Promise<void>;
+  onOpenKnowledgeBase?: () => void;
+}
+
+export const Thread: FC<ThreadProps> = ({
+  mode = "agent",
+  onModeChange,
+  filesCount = 0,
+  uploading = false,
+  ingesting = false,
+  actionBanner = null,
+  onUploadAndIngest,
+  onOpenKnowledgeBase,
+}) => {
   return (
     <ThreadPrimitive.Root
       className="aui-root aui-thread-root @container flex h-full flex-col bg-background"
@@ -84,9 +110,18 @@ export const Thread: FC<{ mode?: AssistantMode }> = ({ mode = "agent" }) => {
           }}
         />
 
-        <ThreadPrimitive.ViewportFooter className="aui-thread-viewport-footer sticky bottom-0 mx-auto mt-auto flex w-full max-w-(--thread-max-width) flex-col gap-4 overflow-visible rounded-t-3xl bg-background pb-4 md:pb-6">
+        <ThreadPrimitive.ViewportFooter className="aui-thread-viewport-footer sticky bottom-0 mx-auto mt-auto flex w-full max-w-(--thread-max-width) flex-col gap-3 overflow-visible rounded-t-3xl bg-background pb-4 md:pb-6">
           <ThreadScrollToBottom />
-          <Composer mode={mode} />
+          <Composer
+            mode={mode}
+            onModeChange={onModeChange}
+            filesCount={filesCount}
+            uploading={uploading}
+            ingesting={ingesting}
+            actionBanner={actionBanner}
+            onUploadAndIngest={onUploadAndIngest}
+            onOpenKnowledgeBase={onOpenKnowledgeBase}
+          />
         </ThreadPrimitive.ViewportFooter>
       </ThreadPrimitive.Viewport>
     </ThreadPrimitive.Root>
@@ -112,11 +147,15 @@ const ThreadWelcome: FC = () => {
     <div className="aui-thread-welcome-root mx-auto my-auto flex w-full max-w-(--thread-max-width) grow flex-col">
       <div className="aui-thread-welcome-center flex w-full grow flex-col items-center justify-center">
         <div className="aui-thread-welcome-message flex size-full flex-col justify-center px-4">
-          <h1 className="aui-thread-welcome-message-inner fade-in slide-in-from-bottom-1 animate-in fill-mode-both font-semibold text-2xl duration-200">
-            ASTU Study Companion
+          <div className="mb-3 inline-flex w-fit items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+            <SparklesIcon className="size-3.5" aria-hidden="true" />
+            <span>Canova Study Workspace</span>
+          </div>
+          <h1 className="aui-thread-welcome-message-inner fade-in slide-in-from-bottom-1 animate-in fill-mode-both text-balance font-semibold text-2xl tracking-tight duration-200 sm:text-3xl">
+            Hi, I&apos;m Canova
           </h1>
-          <p className="aui-thread-welcome-message-inner fade-in slide-in-from-bottom-1 animate-in fill-mode-both text-muted-foreground text-base delay-75 duration-200">
-            Ask grounded questions across your Qdrant Cloud documents, inspect agent tool calls, and verify source citations.
+          <p className="aui-thread-welcome-message-inner fade-in slide-in-from-bottom-1 mt-1.5 animate-in fill-mode-both text-base text-muted-foreground delay-75 duration-200">
+            Ask questions about your uploaded notes, inspect step-by-step sources, or switch to Quiz &amp; Stats to test yourself.
           </p>
         </div>
       </div>
@@ -129,7 +168,7 @@ const ThreadSuggestions: FC = () => {
   const aui = useAui();
 
   return (
-    <div className="aui-thread-welcome-suggestions grid w-full @md:grid-cols-2 gap-2 pb-4">
+    <div className="aui-thread-welcome-suggestions grid w-full @md:grid-cols-2 gap-2.5 pb-4">
       {STARTER_SUGGESTIONS.map((item) => (
         <div
           key={item.title}
@@ -139,12 +178,12 @@ const ThreadSuggestions: FC = () => {
             type="button"
             variant="ghost"
             onClick={() => aui.thread().append(item.prompt)}
-            className="aui-thread-welcome-suggestion h-auto w-full flex-col items-start justify-start gap-1 rounded-2xl border px-4 py-3 text-left text-sm transition-colors hover:bg-muted"
+            className="aui-thread-welcome-suggestion h-auto w-full flex-col items-start justify-start gap-1 rounded-2xl border bg-card/70 px-4 py-3.5 text-left text-sm transition-all duration-200 hover:border-primary/45 hover:bg-accent/70 focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <span className="aui-thread-welcome-suggestion-text-1 font-medium">
+            <span className="aui-thread-welcome-suggestion-text-1 font-medium text-foreground">
               {item.title}
             </span>
-            <span className="aui-thread-welcome-suggestion-text-2 text-muted-foreground">
+            <span className="aui-thread-welcome-suggestion-text-2 text-xs text-muted-foreground">
               {item.label}
             </span>
           </Button>
@@ -154,43 +193,250 @@ const ThreadSuggestions: FC = () => {
   );
 };
 
-const Composer: FC<{ mode: AssistantMode }> = ({ mode }) => {
+const Composer: FC<ThreadProps> = ({
+  mode = "agent",
+  onModeChange,
+  filesCount = 0,
+  uploading = false,
+  ingesting = false,
+  actionBanner = null,
+  onUploadAndIngest,
+  onOpenKnowledgeBase,
+}) => {
+  const [dragging, setDragging] = React.useState(false);
+
+  const handleDrop = React.useCallback(
+    (e: React.DragEvent<HTMLDivElement>) => {
+      if (!onUploadAndIngest) return;
+      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        e.preventDefault();
+        setDragging(false);
+        void onUploadAndIngest(e.dataTransfer.files);
+      }
+    },
+    [onUploadAndIngest]
+  );
+
   return (
-    <ComposerPrimitive.Root className="aui-composer-root relative flex w-full flex-col">
-      <ComposerPrimitive.AttachmentDropzone className="aui-composer-attachment-dropzone flex w-full flex-col rounded-2xl border border-input bg-background px-1 pt-2 outline-none transition-shadow has-[textarea:focus-visible]:border-ring has-[textarea:focus-visible]:ring-2 has-[textarea:focus-visible]:ring-ring/20 data-[dragging=true]:border-ring data-[dragging=true]:border-dashed data-[dragging=true]:bg-accent/50">
-        <ComposerAttachments />
-        <ComposerPrimitive.Input
-          placeholder={
-            mode === "agent"
-              ? "Ask the Qdrant agent or query your study notes..."
-              : "Ask a strict RAG question across your indexed notes..."
-          }
-          className="aui-composer-input mb-1 max-h-32 min-h-14 w-full resize-none bg-transparent px-4 pt-2 pb-3 text-sm outline-none placeholder:text-muted-foreground focus-visible:ring-0"
-          rows={1}
-          autoFocus
-          aria-label="Message input"
-        />
-        <ComposerAction mode={mode} />
-      </ComposerPrimitive.AttachmentDropzone>
-    </ComposerPrimitive.Root>
+    <div
+      className="flex w-full flex-col gap-2"
+      onDragOver={(e) => {
+        if (onUploadAndIngest && e.dataTransfer.types.includes("Files")) {
+          e.preventDefault();
+          setDragging(true);
+        }
+      }}
+      onDragLeave={() => setDragging(false)}
+      onDrop={handleDrop}
+    >
+      {(uploading || ingesting || actionBanner) && (
+        <div
+          role="status"
+          aria-live="polite"
+          className={cn(
+            "flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs",
+            uploading || ingesting
+              ? "border-primary/30 bg-primary/10 text-foreground"
+              : actionBanner?.type === "error"
+                ? "border-destructive/40 bg-destructive/10 text-destructive"
+                : "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
+          )}
+        >
+          {(uploading || ingesting) && (
+            <Loader2Icon className="size-3.5 animate-spin text-primary" aria-hidden="true" />
+          )}
+          <span>
+            {uploading
+              ? "Uploading document(s)..."
+              : ingesting
+                ? "Updating document index..."
+                : actionBanner?.text}
+          </span>
+        </div>
+      )}
+      <ComposerPrimitive.Root className="aui-composer-root relative flex w-full flex-col">
+        <div
+          className={cn(
+            "aui-composer-attachment-dropzone flex w-full flex-col rounded-2xl border bg-card/80 px-1 pt-2 outline-none transition-shadow has-[textarea:focus-visible]:border-ring has-[textarea:focus-visible]:ring-2 has-[textarea:focus-visible]:ring-ring/20",
+            dragging ? "border-dashed border-primary bg-primary/10" : "border-input"
+          )}
+        >
+          <ComposerAttachments />
+          <ComposerPrimitive.Input
+            placeholder={
+              mode === "agent"
+                ? "Ask Canova anything about your notes, or drop files here..."
+                : "Ask Canova strictly from your uploaded notes..."
+            }
+            className="aui-composer-input mb-1 max-h-32 min-h-14 w-full resize-none bg-transparent px-4 pt-2 pb-3 text-sm outline-none placeholder:text-muted-foreground focus-visible:ring-0"
+            rows={1}
+            autoFocus
+            aria-label="Message input"
+          />
+          <ComposerAction
+            mode={mode}
+            onModeChange={onModeChange}
+            filesCount={filesCount}
+            uploading={uploading}
+            ingesting={ingesting}
+            onUploadAndIngest={onUploadAndIngest}
+            onOpenKnowledgeBase={onOpenKnowledgeBase}
+          />
+        </div>
+      </ComposerPrimitive.Root>
+    </div>
   );
 };
 
-const ComposerAction: FC<{ mode: AssistantMode }> = ({ mode }) => {
+const ComposerAction: FC<ThreadProps> = ({
+  mode = "agent",
+  onModeChange,
+  filesCount = 0,
+  uploading = false,
+  ingesting = false,
+  onUploadAndIngest,
+  onOpenKnowledgeBase,
+}) => {
+  const [menuOpen, setMenuOpen] = React.useState(false);
+  const menuRef = React.useRef<HTMLDivElement>(null);
+  const fileInputRef = React.useRef<HTMLInputElement>(null);
+
+  React.useEffect(() => {
+    if (!menuOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
+
   return (
-    <div className="aui-composer-action-wrapper relative mx-2 mb-2 flex items-center justify-between">
-      <div className="flex items-center gap-1.5 rounded-full border border-border/70 bg-muted/50 px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
-        {mode === "agent" ? (
-          <>
-            <BotIcon className="size-3.5 text-foreground" />
-            <span>Agent · Tools + RAG</span>
-          </>
-        ) : (
-          <>
-            <SearchIcon className="size-3.5 text-foreground" />
-            <span>Direct RAG · Strict Grounding</span>
-          </>
-        )}
+    <div className="aui-composer-action-wrapper relative mx-2 mb-2 flex items-center justify-between gap-2">
+      <div className="flex items-center gap-1.5">
+        <div ref={menuRef} className="relative">
+          <input
+            ref={fileInputRef}
+            type="file"
+            multiple
+            accept=".pdf,.txt,.md,.docx"
+            className="hidden"
+            aria-label="Upload course files"
+            onChange={(e) => {
+              if (e.target.files && e.target.files.length > 0 && onUploadAndIngest) {
+                void onUploadAndIngest(e.target.files);
+                e.target.value = "";
+              }
+            }}
+          />
+          <TooltipIconButton
+            tooltip="Add or manage files"
+            side="top"
+            type="button"
+            variant="outline"
+            size="icon"
+            aria-haspopup="menu"
+            aria-expanded={menuOpen}
+            aria-label="Upload or manage study files"
+            disabled={uploading || ingesting}
+            onClick={() => setMenuOpen((open) => !open)}
+            className="size-8 rounded-full"
+          >
+            {uploading || ingesting ? (
+              <Loader2Icon className="size-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <PlusIcon className="size-4" aria-hidden="true" />
+            )}
+          </TooltipIconButton>
+
+          {menuOpen && (
+            <div
+              role="menu"
+              aria-label="File and knowledge base actions"
+              className="absolute bottom-10 left-0 z-30 w-60 rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-lg"
+            >
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setMenuOpen(false);
+                  fileInputRef.current?.click();
+                }}
+                className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <UploadCloudIcon className="size-4 text-primary" aria-hidden="true" />
+                <div>
+                  <div>Upload & Index Files</div>
+                  <div className="text-[11px] font-normal text-muted-foreground">
+                    .pdf, .txt, .md, .docx
+                  </div>
+                </div>
+              </button>
+              {onOpenKnowledgeBase && (
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onOpenKnowledgeBase();
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <FolderOpenIcon className="size-4 text-muted-foreground" aria-hidden="true" />
+                  <div>
+                    <div>Manage Documents</div>
+                    <div className="text-[11px] font-normal text-muted-foreground">
+                      {filesCount} uploaded file{filesCount === 1 ? "" : "s"}
+                    </div>
+                  </div>
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+
+        <div
+          role="group"
+          aria-label="Assistant mode"
+          className="inline-flex items-center rounded-full border border-border/70 bg-muted/50 p-0.5 text-[11px] font-medium"
+        >
+          <button
+            type="button"
+            aria-pressed={mode === "agent"}
+            onClick={() => onModeChange?.("agent")}
+            className={cn(
+              "inline-flex items-center gap-1 rounded-full px-2.5 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              mode === "agent"
+                ? "bg-primary text-primary-foreground shadow-xs"
+                : "text-muted-foreground hover:text-foreground"
+            )}
+          >
+            <BotIcon className="size-3" aria-hidden="true" />
+            <span>Assistant</span>
+          </button>
+          <button
+            type="button"
+            aria-pressed={mode === "rag"}
+            onClick={() => onModeChange?.("rag")}
+            className={cn(
+              "inline-flex items-center gap-1 rounded-full px-2.5 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              mode === "rag"
+                ? "bg-primary text-primary-foreground shadow-xs"
+                : "text-muted-foreground hover:text-foreground"
+            )}
+          >
+            <SearchIcon className="size-3" aria-hidden="true" />
+            <span>Notes Only</span>
+          </button>
+        </div>
       </div>
       <AuiIf condition={(s) => !s.thread.isRunning}>
         <ComposerPrimitive.Send asChild>
@@ -234,13 +480,42 @@ const MessageError: FC = () => {
   );
 };
 
+const CanovaThinkingIndicator: FC = () => {
+  return (
+    <AuiIf
+      condition={(s) =>
+        s.message.status?.type === "running" &&
+        !s.message.parts.some(
+          (p) => p.type === "text" && p.text.trim().length > 0
+        )
+      }
+    >
+      <div
+        role="status"
+        aria-live="polite"
+        className="canova-msg-enter inline-flex items-center gap-2.5 rounded-xl border border-primary/20 bg-card/70 px-3.5 py-2 text-xs text-muted-foreground shadow-xs"
+      >
+        <span className="flex items-center gap-1" aria-hidden="true">
+          <span className="canova-dot-1 size-1.5 rounded-full bg-primary" />
+          <span className="canova-dot-2 size-1.5 rounded-full bg-primary" />
+          <span className="canova-dot-3 size-1.5 rounded-full bg-primary" />
+        </span>
+        <span className="bg-gradient-to-r from-primary/70 via-foreground to-primary/70 bg-[length:200%_100%] bg-clip-text font-medium text-transparent animate-shimmer">
+          Canova is thinking...
+        </span>
+      </div>
+    </AuiIf>
+  );
+};
+
 const AssistantMessage: FC = () => {
   return (
     <MessagePrimitive.Root
-      className="aui-assistant-message-root fade-in slide-in-from-bottom-1 relative mx-auto w-full max-w-(--thread-max-width) animate-in py-3 duration-150"
+      className="aui-assistant-message-root canova-msg-enter relative mx-auto w-full max-w-(--thread-max-width) py-3"
       data-role="assistant"
     >
       <div className="aui-assistant-message-content wrap-break-word px-2 text-foreground leading-relaxed">
+        <CanovaThinkingIndicator />
         <MessagePrimitive.Parts
           components={{
             Text: MarkdownText,
@@ -312,7 +587,7 @@ const AssistantActionBar: FC = () => {
 const UserMessage: FC = () => {
   return (
     <MessagePrimitive.Root
-      className="aui-user-message-root fade-in slide-in-from-bottom-1 mx-auto grid w-full max-w-(--thread-max-width) animate-in auto-rows-auto grid-cols-[minmax(72px,1fr)_auto] content-start gap-y-2 px-2 py-3 duration-150 [&:where(>*)]:col-start-2"
+      className="aui-user-message-root canova-msg-enter mx-auto grid w-full max-w-(--thread-max-width) auto-rows-auto grid-cols-[minmax(72px,1fr)_auto] content-start gap-y-2 px-2 py-3 [&:where(>*)]:col-start-2"
       data-role="user"
     >
       <UserMessageAttachments />

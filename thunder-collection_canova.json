@@ -1,0 +1,251 @@
+{
+  "client": "Thunder Client",
+  "clientName": "Thunder Client",
+  "collectionName": "Canova Backend API",
+  "collectionId": "canova-api",
+  "dateExported": "2026-12-16T10:35:00.000Z",
+  "version": "1.2",
+  "folders": [
+    {
+      "_id": "fld-system-files",
+      "name": "1. System & Documents",
+      "containerId": "",
+      "created": "2026-12-16T10:35:00.000Z",
+      "sortNum": 10000
+    },
+    {
+      "_id": "fld-chat",
+      "name": "2. Canova Chat",
+      "containerId": "",
+      "created": "2026-12-16T10:35:00.000Z",
+      "sortNum": 20000
+    },
+    {
+      "_id": "fld-quiz",
+      "name": "3. Quiz Maker & Stats",
+      "containerId": "",
+      "created": "2026-12-16T10:35:00.000Z",
+      "sortNum": 30000
+    }
+  ],
+  "requests": [
+    {
+      "_id": "req-home-ui",
+      "colId": "canova-api",
+      "containerId": "fld-system-files",
+      "name": "GET / (Canova UI)",
+      "url": "http://127.0.0.1:8000/",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-12-16T10:35:00.000Z",
+      "modified": "2026-12-16T10:35:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
+        { "type": "res-body", "custom": "", "action": "contains", "value": "Canova" }
+      ]
+    },
+    {
+      "_id": "req-status",
+      "colId": "canova-api",
+      "containerId": "fld-system-files",
+      "name": "GET /api/status",
+      "url": "http://127.0.0.1:8000/api/status",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-12-16T10:35:00.000Z",
+      "modified": "2026-12-16T10:35:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
+        { "type": "json-query", "custom": "json.collection_exists", "action": "equal", "value": "true" }
+      ]
+    },
+    {
+      "_id": "req-files",
+      "colId": "canova-api",
+      "containerId": "fld-system-files",
+      "name": "GET /api/files",
+      "url": "http://127.0.0.1:8000/api/files",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-12-16T10:35:00.000Z",
+      "modified": "2026-12-16T10:35:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
+        { "type": "json-query", "custom": "json.files", "action": "isarray", "value": "" }
+      ]
+    },
+    {
+      "_id": "req-ingest",
+      "colId": "canova-api",
+      "containerId": "fld-system-files",
+      "name": "POST /api/ingest",
+      "url": "http://127.0.0.1:8000/api/ingest",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-12-16T10:35:00.000Z",
+      "modified": "2026-12-16T10:35:00.000Z",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"rebuild\": false\n}",
+        "form": []
+      },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
+        { "type": "json-query", "custom": "json.points_count", "action": ">", "value": "0" }
+      ]
+    },
+    {
+      "_id": "req-chat-assistant",
+      "colId": "canova-api",
+      "containerId": "fld-chat",
+      "name": "POST /api/chat (Assistant)",
+      "url": "http://127.0.0.1:8000/api/chat",
+      "method": "POST",
+      "sortNum": 50000,
+      "created": "2026-12-16T10:35:00.000Z",
+      "modified": "2026-12-16T10:35:00.000Z",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"message\": \"List the uploaded documents that are currently ready.\",\n  \"mode\": \"agent\",\n  \"session_id\": null\n}",
+        "form": []
+      },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
+        { "type": "json-query", "custom": "json.mode", "action": "equal", "value": "agent" },
+        { "type": "set-env-var", "custom": "json.session_id", "action": "set", "value": "{{chat_session_id}}" }
+      ]
+    },
+    {
+      "_id": "req-chat-notes",
+      "colId": "canova-api",
+      "containerId": "fld-chat",
+      "name": "POST /api/chat (Notes Only)",
+      "url": "http://127.0.0.1:8000/api/chat",
+      "method": "POST",
+      "sortNum": 60000,
+      "created": "2026-12-16T10:35:00.000Z",
+      "modified": "2026-12-16T10:35:00.000Z",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"message\": \"How does external storage work?\",\n  \"mode\": \"rag\",\n  \"session_id\": null\n}",
+        "form": []
+      },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
+        { "type": "json-query", "custom": "json.mode", "action": "equal", "value": "rag" }
+      ]
+    },
+    {
+      "_id": "req-chat-reset",
+      "colId": "canova-api",
+      "containerId": "fld-chat",
+      "name": "POST /api/chat/reset",
+      "url": "http://127.0.0.1:8000/api/chat/reset",
+      "method": "POST",
+      "sortNum": 70000,
+      "created": "2026-12-16T10:35:00.000Z",
+      "modified": "2026-12-16T10:35:00.000Z",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"session_id\": \"{{chat_session_id}}\"\n}",
+        "form": []
+      },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
+        { "type": "json-query", "custom": "json.reset", "action": "equal", "value": "true" }
+      ]
+    },
+    {
+      "_id": "req-quiz-generate",
+      "colId": "canova-api",
+      "containerId": "fld-quiz",
+      "name": "POST /api/quiz/generate",
+      "url": "http://127.0.0.1:8000/api/quiz/generate",
+      "method": "POST",
+      "sortNum": 80000,
+      "created": "2026-12-16T10:35:00.000Z",
+      "modified": "2026-12-16T10:35:00.000Z",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"topic\": \"Laplace transform\",\n  \"num_questions\": 3,\n  \"difficulty\": \"medium\",\n  \"source_file\": null\n}",
+        "form": []
+      },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
+        { "type": "set-env-var", "custom": "json.quiz_id", "action": "set", "value": "{{active_quiz_id}}" }
+      ]
+    },
+    {
+      "_id": "req-quiz-submit",
+      "colId": "canova-api",
+      "containerId": "fld-quiz",
+      "name": "POST /api/quiz/submit",
+      "url": "http://127.0.0.1:8000/api/quiz/submit",
+      "method": "POST",
+      "sortNum": 90000,
+      "created": "2026-12-16T10:35:00.000Z",
+      "modified": "2026-12-16T10:35:00.000Z",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"quiz_id\": \"{{active_quiz_id}}\",\n  \"answers\": {\n    \"q1\": 0,\n    \"q2\": 1,\n    \"q3\": 0\n  },\n  \"duration_seconds\": 25\n}",
+        "form": []
+      },
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
+        { "type": "json-query", "custom": "json.attempt.total", "action": "equal", "value": "3" }
+      ]
+    },
+    {
+      "_id": "req-quiz-stats",
+      "colId": "canova-api",
+      "containerId": "fld-quiz",
+      "name": "GET /api/quiz/stats",
+      "url": "http://127.0.0.1:8000/api/quiz/stats",
+      "method": "GET",
+      "sortNum": 100000,
+      "created": "2026-12-16T10:35:00.000Z",
+      "modified": "2026-12-16T10:35:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
+        { "type": "json-query", "custom": "json.total_quizzes", "action": ">=", "value": "1" }
+      ]
+    },
+    {
+      "_id": "req-quiz-stats-clear",
+      "colId": "canova-api",
+      "containerId": "fld-quiz",
+      "name": "DELETE /api/quiz/stats",
+      "url": "http://127.0.0.1:8000/api/quiz/stats",
+      "method": "DELETE",
+      "sortNum": 110000,
+      "created": "2026-12-16T10:35:00.000Z",
+      "modified": "2026-12-16T10:35:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        { "type": "res-code", "custom": "", "action": "equal", "value": "200" },
+        { "type": "json-query", "custom": "json.total_quizzes", "action": "equal", "value": "0" }
+      ]
+    }
+  ]
+}

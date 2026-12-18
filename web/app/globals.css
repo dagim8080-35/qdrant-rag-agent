@@ -6,8 +6,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -53,78 +53,84 @@
   }
 }
 
+/* Light Theme: Warm Ivory + Espresso Brown + Burnished Gold + Blue-Black Ink */
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.141 0.005 285.823);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.141 0.005 285.823);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: oklch(0.21 0.006 285.885);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.21 0.006 285.885);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.705 0.015 286.067);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-primary: oklch(0.21 0.006 285.885);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.705 0.015 286.067);
+  --background: #faf6ee;
+  --foreground: #0e1626;
+  --card: #ffffff;
+  --card-foreground: #0e1626;
+  --popover: #ffffff;
+  --popover-foreground: #0e1626;
+  --primary: #8b5e16;
+  --primary-foreground: #ffffff;
+  --secondary: #efe5d5;
+  --secondary-foreground: #3e2b1d;
+  --muted: #efe9dd;
+  --muted-foreground: #5c4d42;
+  --accent: #e8dcc8;
+  --accent-foreground: #0e1626;
+  --destructive: #dc2626;
+  --border: #ddd0bc;
+  --input: #cbb99e;
+  --ring: #8b5e16;
+  --chart-1: #8b5e16;
+  --chart-2: #059669;
+  --chart-3: #6e472b;
+  --chart-4: #1d4ed8;
+  --chart-5: #e11d48;
+  --sidebar: #f3ece0;
+  --sidebar-foreground: #0e1626;
+  --sidebar-primary: #8b5e16;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e6dac6;
+  --sidebar-accent-foreground: #0e1626;
+  --sidebar-border: #ddd0bc;
+  --sidebar-ring: #8b5e16;
 }
 
+/* Dark Theme: Blue-Black Surfaces + Warm Brown Accents + Brushed Gold */
 .dark {
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.92 0.004 286.32);
-  --primary-foreground: oklch(0.21 0.006 285.885);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.552 0.016 285.938);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.552 0.016 285.938);
+  --background: #070b14;
+  --foreground: #f7f1e5;
+  --card: #101726;
+  --card-foreground: #f7f1e5;
+  --popover: #131b2e;
+  --popover-foreground: #f7f1e5;
+  --primary: #d4a24c;
+  --primary-foreground: #0b0f17;
+  --secondary: #2a1f18;
+  --secondary-foreground: #f3e5ce;
+  --muted: #182032;
+  --muted-foreground: #b6a996;
+  --accent: #332419;
+  --accent-foreground: #f7f1e5;
+  --destructive: #ef4444;
+  --border: rgba(212, 162, 76, 0.22);
+  --input: rgba(182, 146, 92, 0.28);
+  --ring: #e5b964;
+  --chart-1: #d4a24c;
+  --chart-2: #10b981;
+  --chart-3: #8b5e3c;
+  --chart-4: #60a5fa;
+  --chart-5: #f43f5e;
+  --sidebar: #0b111f;
+  --sidebar-foreground: #f7f1e5;
+  --sidebar-primary: #d4a24c;
+  --sidebar-primary-foreground: #0b0f17;
+  --sidebar-accent: #241b16;
+  --sidebar-accent-foreground: #f7f1e5;
+  --sidebar-border: rgba(212, 162, 76, 0.2);
+  --sidebar-ring: #e5b964;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring/60;
+  }
+
+  html {
+    scroll-padding-top: 4rem;
   }
 
   :root {
@@ -137,11 +143,70 @@
 
   body {
     @apply bg-background text-foreground;
+    touch-action: manipulation;
+  }
+
+  button:not(:disabled),
+  a[href],
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled) {
+    cursor: pointer;
   }
 
   .aui-md .katex-display {
     overflow-x: auto;
     overflow-y: hidden;
     padding-block: 0.25rem;
+  }
+}
+
+@keyframes canova-msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes canova-dot-bounce {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0) scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1);
+  }
+}
+
+.canova-msg-enter {
+  animation: canova-msg-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.canova-dot-1 {
+  animation: canova-dot-bounce 1.2s ease-in-out infinite;
+}
+
+.canova-dot-2 {
+  animation: canova-dot-bounce 1.2s ease-in-out 0.16s infinite;
+}
+
+.canova-dot-3 {
+  animation: canova-dot-bounce 1.2s ease-in-out 0.32s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -12,3 +12,5 @@ uvicorn>=0.30.0
 python-multipart>=0.0.9
 streamlit>=1.38.0
 deepeval>=4.0.0
+sqlalchemy>=2.0.0
+psycopg[binary]>=3.2.0

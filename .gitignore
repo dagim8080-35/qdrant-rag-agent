@@ -15,3 +15,5 @@ Thumbs.db
 conftest.py
 test_*.py
 eval/test_*.py
+.quiz_history.json
+canova.db*

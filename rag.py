@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import os
 import sys
 from contextlib import contextmanager
@@ -20,16 +21,17 @@ from llama_index.core import (
     VectorStoreIndex,
 )
 from llama_index.core.base.embeddings.base import BaseEmbedding
+from llama_index.core.llms import ChatMessage, MessageRole
 from llama_index.core.llms.llm import LLM
 from llama_index.core.node_parser import SentenceSplitter
 from llama_index.embeddings.google_genai import GoogleGenAIEmbedding
 from llama_index.llms.google_genai import GoogleGenAI
 from llama_index.vector_stores.qdrant import QdrantVectorStore
-from qdrant_client import QdrantClient
+from qdrant_client import QdrantClient, models
 
 SUPPORTED_EXTENSIONS: tuple[str, ...] = (".pdf", ".txt", ".md", ".markdown", ".docx")
 DEFAULT_SYSTEM_PROMPT = (
-    "You are the ASTU Study Companion assistant. Answer student questions strictly "
+    "You are Canova, the ASTU Study Companion assistant. Answer student questions strictly "
     "from the retrieved course notes, cite the lecture filename and page in the format "
     "[<file_name>, p. <page>] whenever information is present, and reply with "
     "\"not in your notes\" followed by a helpful pointer to related course topics or "
@@ -49,6 +51,7 @@ class RagConfig:
     qdrant_collection: str = "rag_documents"
     qdrant_local_path: Path | None = None
     qdrant_timeout: int = 30
+    database_url: str = ""
     data_dir: Path = Path("./data")
     chunk_size: int = 512
     chunk_overlap: int = 64
@@ -80,6 +83,7 @@ class RagConfig:
             or "rag_documents",
             qdrant_local_path=Path(local_raw) if local_raw else None,
             qdrant_timeout=max(5, int(os.getenv("QDRANT_TIMEOUT", "30"))),
+            database_url=os.getenv("DATABASE_URL", "").strip(),
             data_dir=Path(os.getenv("DATA_DIR", "./data")),
             chunk_size=max(64, int(os.getenv("CHUNK_SIZE", "512"))),
             chunk_overlap=max(0, int(os.getenv("CHUNK_OVERLAP", "64"))),
@@ -106,6 +110,10 @@ class IngestSummary:
     documents_loaded: int
     collection_name: str
     points_count: int
+    new_files: int = 0
+    updated_files: int = 0
+    skipped_files: int = 0
+    removed_files: int = 0
 
 
 @dataclass(frozen=True)
@@ -249,6 +257,100 @@ def _delete_collection(qdrant: QdrantClient, collection_name: str) -> None:
     qdrant.delete_collection(collection_name)
 
 
+def _file_sha256(path: Path) -> str:
+    """Compute a streaming SHA-256 hex digest for deduplicating indexed files."""
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _scan_indexed_files(
+    qdrant: QdrantClient, collection_name: str
+) -> dict[str, dict[str, Any]]:
+    """Map indexed filenames/relative paths in Qdrant to their hashes and point IDs."""
+    indexed: dict[str, dict[str, Any]] = {}
+    offset: Any = None
+    while True:
+        points, next_offset = qdrant.scroll(
+            collection_name=collection_name,
+            limit=256,
+            offset=offset,
+            with_payload=["file_name", "file_hash", "rel_path"],
+            with_vectors=False,
+        )
+        for point in points:
+            payload = point.payload or {}
+            key = str(payload.get("rel_path") or payload.get("file_name") or "").strip()
+            if not key:
+                continue
+            entry = indexed.setdefault(key, {"hashes": set(), "point_ids": []})
+            raw_hash = payload.get("file_hash")
+            entry["hashes"].add(str(raw_hash) if raw_hash else None)
+            entry["point_ids"].append(point.id)
+        if next_offset is None:
+            break
+        offset = next_offset
+    return indexed
+
+
+def _delete_qdrant_points(
+    qdrant: QdrantClient, collection_name: str, point_ids: list[Any]
+) -> None:
+    """Remove stale or modified document vectors from Qdrant in safe batches."""
+    for start in range(0, len(point_ids), 500):
+        batch = point_ids[start : start + 500]
+        qdrant.delete(
+            collection_name=collection_name,
+            points_selector=models.PointIdsList(points=batch),
+            wait=True,
+        )
+
+
+def remove_file_vectors(
+    config: RagConfig,
+    filename: str,
+    *,
+    client: QdrantClient | None = None,
+) -> int:
+    """Delete any vectors in Qdrant belonging to a removed file."""
+    target_rel = filename.replace("\\", "/").strip()
+    target_name = Path(target_rel).name.lower()
+    if not target_name:
+        return 0
+
+    with _resolve_client(config, client) as qdrant:
+        if not qdrant.collection_exists(config.qdrant_collection):
+            return 0
+        indexed = _scan_indexed_files(qdrant, config.qdrant_collection)
+        point_ids: list[Any] = []
+        for key, entry in indexed.items():
+            norm_key = key.replace("\\", "/").strip()
+            if norm_key == target_rel or Path(norm_key).name.lower() == target_name:
+                point_ids.extend(entry["point_ids"])
+        if point_ids:
+            _delete_qdrant_points(qdrant, config.qdrant_collection, point_ids)
+        return len(point_ids)
+
+
+def _load_tagged_documents(
+    pending_files: list[tuple[str, Path, str]],
+) -> list[Any]:
+    """Load documents for pending files and attach file_hash + rel_path metadata."""
+    documents: list[Any] = []
+    for rel_key, path, file_hash in pending_files:
+        loaded = SimpleDirectoryReader(
+            input_files=[str(path)],
+            filename_as_id=True,
+        ).load_data()
+        for doc in loaded:
+            doc.metadata["file_hash"] = file_hash
+            doc.metadata["rel_path"] = rel_key
+        documents.extend(loaded)
+    return documents
+
+
 def ingest(
     config: RagConfig,
     *,
@@ -257,42 +359,103 @@ def ingest(
     llm: LLM | None = None,
     embed_model: BaseEmbedding | None = None,
 ) -> IngestSummary:
-    """Load local documents, chunk & embed them, and upsert into Qdrant external storage."""
+    """Load local documents, skip unchanged files, and upsert changes into Qdrant."""
     configure_models(config, llm=llm, embed_model=embed_model)
     files = discover_files(config.data_dir)
-    documents = SimpleDirectoryReader(
-        input_files=[str(path) for path in files],
-        filename_as_id=True,
-    ).load_data()
+    current_entries = [
+        (
+            str(path.relative_to(config.data_dir)).replace("\\", "/"),
+            path,
+            _file_sha256(path),
+        )
+        for path in files
+    ]
 
     splitter = SentenceSplitter(
         chunk_size=config.chunk_size,
         chunk_overlap=config.chunk_overlap,
     )
 
-    with _resolve_client(config, client) as qdrant:
-        if rebuild and qdrant.collection_exists(config.qdrant_collection):
-            _delete_collection(qdrant, config.qdrant_collection)
+    files_to_ingest: list[tuple[str, Path, str]] = []
+    stale_point_ids: list[Any] = []
+    new_files = 0
+    updated_files = 0
+    skipped_files = 0
+    removed_files = 0
 
-        vector_store = QdrantVectorStore(
-            client=qdrant,
-            collection_name=config.qdrant_collection,
-        )
-        storage_context = StorageContext.from_defaults(vector_store=vector_store)
-        VectorStoreIndex.from_documents(
-            documents,
-            storage_context=storage_context,
-            transformations=[splitter],
-            show_progress=True,
-        )
+    with _resolve_client(config, client) as qdrant:
+        exists = qdrant.collection_exists(config.qdrant_collection)
+        if rebuild and exists:
+            _delete_collection(qdrant, config.qdrant_collection)
+            exists = False
+
+        if not exists:
+            files_to_ingest = current_entries
+            new_files = len(current_entries)
+        else:
+            indexed = _scan_indexed_files(qdrant, config.qdrant_collection)
+            matched_keys: set[str] = set()
+            for rel_key, path, file_hash in current_entries:
+                key_used = rel_key
+                entry = indexed.get(rel_key)
+                if entry is None and rel_key != path.name:
+                    candidate = indexed.get(path.name)
+                    if candidate is not None and None in candidate["hashes"]:
+                        entry = candidate
+                        key_used = path.name
+
+                if entry is None:
+                    files_to_ingest.append((rel_key, path, file_hash))
+                    new_files += 1
+                    continue
+
+                matched_keys.add(key_used)
+                hashes = entry["hashes"]
+                if hashes == {file_hash} or hashes == {None}:
+                    skipped_files += 1
+                    continue
+
+                stale_point_ids.extend(entry["point_ids"])
+                files_to_ingest.append((rel_key, path, file_hash))
+                updated_files += 1
+
+            for key, entry in indexed.items():
+                if key not in matched_keys:
+                    stale_point_ids.extend(entry["point_ids"])
+                    removed_files += 1
+
+            if stale_point_ids:
+                _delete_qdrant_points(
+                    qdrant, config.qdrant_collection, stale_point_ids
+                )
+
+        documents: list[Any] = []
+        if files_to_ingest:
+            documents = _load_tagged_documents(files_to_ingest)
+            vector_store = QdrantVectorStore(
+                client=qdrant,
+                collection_name=config.qdrant_collection,
+            )
+            storage_context = StorageContext.from_defaults(vector_store=vector_store)
+            VectorStoreIndex.from_documents(
+                documents,
+                storage_context=storage_context,
+                transformations=[splitter],
+                show_progress=True,
+            )
+
         info = qdrant.get_collection(config.qdrant_collection)
         points_count = int(info.points_count or 0)
 
     return IngestSummary(
-        files_loaded=len(files),
+        files_loaded=len(files_to_ingest),
         documents_loaded=len(documents),
         collection_name=config.qdrant_collection,
         points_count=points_count,
+        new_files=new_files,
+        updated_files=updated_files,
+        skipped_files=skipped_files,
+        removed_files=removed_files,
     )
 
 
@@ -338,19 +501,32 @@ def extract_sources(response: object) -> tuple[SourceSnippet, ...]:
     )
 
 
+def build_chat_history(turns: list[tuple[str, str]]) -> list[ChatMessage]:
+    """Convert (role, text) pairs into LlamaIndex ChatMessage history objects."""
+    history: list[ChatMessage] = []
+    for role, content in turns:
+        msg_role = MessageRole.USER if role == "user" else MessageRole.ASSISTANT
+        history.append(ChatMessage(role=msg_role, content=content))
+    return history
+
+
 def create_chat_engine(
     config: RagConfig,
     *,
     client: QdrantClient,
     llm: LLM | None = None,
     embed_model: BaseEmbedding | None = None,
+    chat_history: list[tuple[str, str]] | None = None,
 ):
     """Build a multi-turn condense+context chat engine backed by Qdrant."""
     index = load_index(config, client=client, llm=llm, embed_model=embed_model)
-    return index.as_chat_engine(
-        chat_mode="condense_plus_context",
-        similarity_top_k=config.top_k,
-    )
+    kwargs: dict[str, Any] = {
+        "chat_mode": "condense_plus_context",
+        "similarity_top_k": config.top_k,
+    }
+    if chat_history:
+        kwargs["chat_history"] = build_chat_history(chat_history)
+    return index.as_chat_engine(**kwargs)
 
 
 def ask(

@@ -1,4 +1,4 @@
-"""Run both the FastAPI RAG/Agent backend (:8000) and the Next.js frontend (:3000)."""
+"""Run Canova cleanly: serves the static web export via FastAPI (:8000), or falls back to dev mode."""
 
 from __future__ import annotations
 
@@ -11,20 +11,39 @@ from pathlib import Path
 
 APP_DIR = Path(__file__).resolve().parent
 WEB_DIR = APP_DIR / "web"
+WEB_OUT_INDEX = WEB_DIR / "out" / "index.html"
 
 
 def main() -> int:
+    api_env = {**os.environ, "PYTHONUNBUFFERED": "1"}
+
+    if WEB_OUT_INDEX.is_file():
+        print("Canova (lightweight single-server mode): http://127.0.0.1:8000")
+        print("Press Ctrl+C to stop.")
+        return subprocess.call(
+            [
+                sys.executable,
+                "-m",
+                "uvicorn",
+                "app:app",
+                "--host",
+                "127.0.0.1",
+                "--port",
+                "8000",
+            ],
+            cwd=str(APP_DIR),
+            env=api_env,
+        )
+
     npm_cmd = shutil.which("npm.cmd") or shutil.which("npm")
     if not npm_cmd:
         print("Error: npm was not found on PATH.", file=sys.stderr)
         return 1
     if not (WEB_DIR / "node_modules").exists():
-        print("Installing Next.js dependencies first...")
+        print("Installing frontend dependencies first...")
         subprocess.run([npm_cmd, "install"], cwd=str(WEB_DIR), check=True)
 
-    api_env = {**os.environ, "PYTHONUNBUFFERED": "1"}
     web_env = {**os.environ, "RAG_API_URL": "http://127.0.0.1:8000"}
-
     api_proc = subprocess.Popen(
         [sys.executable, "-m", "uvicorn", "app:app", "--host", "127.0.0.1", "--port", "8000"],
         cwd=str(APP_DIR),
@@ -36,8 +55,8 @@ def main() -> int:
         env=web_env,
     )
 
-    print("FastAPI backend : http://127.0.0.1:8000")
-    print("Next.js frontend: http://127.0.0.1:3000")
+    print("Backend : http://127.0.0.1:8000")
+    print("Canova  : http://127.0.0.1:3000")
     print("Press Ctrl+C to stop both servers.")
 
     try:

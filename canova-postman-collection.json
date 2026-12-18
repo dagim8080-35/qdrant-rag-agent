@@ -1,0 +1,220 @@
+{
+  "info": {
+    "_postman_id": "7f5d9c40-2f81-4e6a-9d94-3a9d22110001",
+    "name": "Canova Backend API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. System & Documents",
+      "item": [
+        {
+          "name": "GET / (Canova UI)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8000",
+              "path": [""]
+            }
+          }
+        },
+        {
+          "name": "GET /api/status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/status",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8000",
+              "path": ["api", "status"]
+            }
+          }
+        },
+        {
+          "name": "GET /api/files",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/files",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8000",
+              "path": ["api", "files"]
+            }
+          }
+        },
+        {
+          "name": "POST /api/ingest",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rebuild\": false\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/ingest",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8000",
+              "path": ["api", "ingest"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Canova Chat",
+      "item": [
+        {
+          "name": "POST /api/chat (Assistant)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"List the uploaded documents that are currently ready.\",\n  \"mode\": \"agent\",\n  \"session_id\": \"thunder-session-1\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/chat",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8000",
+              "path": ["api", "chat"]
+            }
+          }
+        },
+        {
+          "name": "POST /api/chat (Notes Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"What topics are covered in my uploaded notes?\",\n  \"mode\": \"rag\",\n  \"session_id\": \"thunder-session-1\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/chat",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8000",
+              "path": ["api", "chat"]
+            }
+          }
+        },
+        {
+          "name": "POST /api/chat/reset",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"session_id\": \"thunder-session-1\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/chat/reset",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8000",
+              "path": ["api", "chat", "reset"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Quiz Maker & Stats",
+      "item": [
+        {
+          "name": "POST /api/quiz/generate",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"Laplace transform\",\n  \"num_questions\": 3,\n  \"difficulty\": \"medium\",\n  \"source_file\": null\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/quiz/generate",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8000",
+              "path": ["api", "quiz", "generate"]
+            }
+          }
+        },
+        {
+          "name": "POST /api/quiz/submit",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json", "type": "text" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quiz_id\": \"replace-with-quiz_id\",\n  \"answers\": {\n    \"q1\": 0,\n    \"q2\": 1,\n    \"q3\": 0\n  },\n  \"duration_seconds\": 25\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/quiz/submit",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8000",
+              "path": ["api", "quiz", "submit"]
+            }
+          }
+        },
+        {
+          "name": "GET /api/quiz/stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/quiz/stats",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8000",
+              "path": ["api", "quiz", "stats"]
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/quiz/stats",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/quiz/stats",
+              "protocol": "http",
+              "host": ["127", "0", "0", "1"],
+              "port": "8000",
+              "path": ["api", "quiz", "stats"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -19,7 +19,7 @@ from qdrant_client import QdrantClient
 import rag
 
 AGENT_SYSTEM_PROMPT = (
-    "You are an intelligent, integrating RAG assistant backed by Qdrant Cloud and LlamaIndex.\n"
+    "You are Canova, an intelligent, integrating RAG assistant backed by Qdrant Cloud and LlamaIndex.\n"
     "For every user request:\n"
     "1. Analyze what the user is asking for and decide whether you need tools or can respond directly.\n"
     "2. Use `search_knowledge_base` whenever a question may be answered by the provided documents.\n"
@@ -112,6 +112,12 @@ class RagAgentSession:
         self.memory = ChatMemoryBuffer.from_defaults(llm=self._llm)
         self._turn_sources.clear()
 
+    def hydrate_history(self, turns: list[tuple[str, str]]) -> None:
+        """Restore saved conversation turns into agent memory."""
+        if not turns:
+            return
+        self.memory.set(rag.build_chat_history(turns))
+
     def _build_tools(self) -> list[FunctionTool]:
         """Construct the agent's Qdrant RAG, document inspection, and ingestion tools."""
 
@@ -200,10 +206,17 @@ class RagAgentSession:
                 )
             except (FileNotFoundError, ValueError) as exc:
                 return f"Ingest skipped: {exc}"
+            if not rebuild and summary.new_files == 0 and summary.updated_files == 0 and summary.removed_files == 0:
+                return (
+                    f"Index '{summary.collection_name}' is already up to date "
+                    f"({summary.skipped_files} unchanged file(s), {summary.points_count} vectors stored)."
+                )
             return (
                 f"Ingested {summary.files_loaded} file(s) ({summary.documents_loaded} document(s)) "
                 f"into Qdrant collection '{summary.collection_name}' "
-                f"({summary.points_count} vectors stored)."
+                f"(new={summary.new_files}, updated={summary.updated_files}, "
+                f"skipped={summary.skipped_files}, removed={summary.removed_files}, "
+                f"{summary.points_count} vectors stored)."
             )
 
         def get_storage_status() -> str:

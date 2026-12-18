@@ -221,7 +221,7 @@ def _render_sources(sources: list[dict[str, Any]]) -> None:
 
 def main() -> None:
     st.set_page_config(
-        page_title="Qdrant Cloud RAG · LlamaIndex",
+        page_title="Canova · Qdrant Cloud RAG",
         page_icon="🔎",
         layout="wide",
     )
